@@ -1,0 +1,16 @@
+[package]
+name = "pdf-form-filler"
+version = "0.1.0"
+edition = "2021"
+description = "Pdf Form Filler — Foundry Tools desktop app"
+authors = ["Ross Ward"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[[bin]]
+name = "pdf-form-filler"
+path = "src/main.rs"

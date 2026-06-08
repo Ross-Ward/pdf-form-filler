@@ -1,0 +1,110 @@
+/* ============================================================================
+   Foundry Tools — shared design system (hand-written, zero dependencies)
+   Red-robin brand. Every standalone tool ships its own copy of this file.
+   ========================================================================== */
+:root{
+  --rw-primary:#C8341E;     /* red-robin   */
+  --rw-primary-700:#7A1F12; /* deep brick  */
+  --rw-accent:#E8B04B;      /* warm gold   */
+  --rw-ink:#1E1E1E;
+  --rw-paper:#FFFFFF;
+  --rw-bg:#F7F5F2;
+  --rw-card:#FFFFFF;
+  --rw-line:#E7E2DC;
+  --rw-muted:#6B6660;
+  --rw-ok:#1E7A4B; --rw-warn:#B3651E; --rw-err:#B3261E;
+  --rw-radius:14px; --rw-radius-sm:9px;
+  --rw-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(30,30,30,.06);
+  --rw-mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace;
+  --rw-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--rw-ink:#F2EFEA;--rw-paper:#16140F;--rw-bg:#100E0B;--rw-card:#1C1916;
+    --rw-line:#2E2A24;--rw-muted:#A39C92;--rw-shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.5);}
+}
+*{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--rw-sans);color:var(--rw-ink);background:var(--rw-bg);
+  line-height:1.55;display:flex;flex-direction:column;min-height:100vh}
+a{color:var(--rw-primary);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em}
+.rw-wrap{width:100%;max-width:880px;margin:0 auto;padding:0 1.1rem}
+
+/* header */
+.rw-head{border-bottom:1px solid var(--rw-line);background:var(--rw-paper)}
+.rw-head .rw-wrap{display:flex;align-items:center;gap:.7rem;height:60px}
+.rw-logo{display:flex;align-items:center;gap:.55rem;font-weight:800;letter-spacing:-.02em;
+  color:var(--rw-ink);font-size:1.05rem}
+.rw-mark{width:22px;height:22px;border-radius:6px;flex:none;
+  background:linear-gradient(135deg,var(--rw-primary),var(--rw-primary-700));
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.rw-head .rw-spacer{flex:1}
+.rw-badge{font-size:.72rem;font-weight:700;color:var(--rw-primary-700);
+  background:color-mix(in srgb,var(--rw-accent) 35%,transparent);
+  padding:.18rem .5rem;border-radius:999px}
+
+/* main / hero */
+main{flex:1;padding:1.6rem 0 2.4rem}
+.rw-hero{margin-bottom:1.3rem}
+.rw-hero h1{font-size:1.7rem;letter-spacing:-.02em}
+.rw-hero p{color:var(--rw-muted);margin:.2rem 0 0;max-width:60ch}
+
+/* card / panels */
+.rw-card{background:var(--rw-card);border:1px solid var(--rw-line);border-radius:var(--rw-radius);
+  box-shadow:var(--rw-shadow);padding:1.2rem}
+.rw-card+.rw-card{margin-top:1rem}
+.rw-grid{display:grid;gap:1rem}
+@media(min-width:640px){.rw-grid.cols-2{grid-template-columns:1fr 1fr}}
+
+/* form controls */
+label.rw-label{display:block;font-weight:600;font-size:.9rem;margin:.1rem 0 .35rem}
+.rw-field{margin-bottom:.9rem}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=number],input[type=password],input[type=url],input[type=email],
+select,textarea{width:100%;padding:.6rem .7rem;border:1px solid var(--rw-line);
+  border-radius:var(--rw-radius-sm);background:var(--rw-paper);color:var(--rw-ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--rw-primary);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--rw-primary) 18%,transparent)}
+textarea{resize:vertical;min-height:120px;font-family:var(--rw-mono);font-size:.9rem}
+.rw-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+
+/* buttons */
+.rw-btn{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;font-weight:700;
+  border:1px solid transparent;border-radius:var(--rw-radius-sm);padding:.6rem 1rem;
+  background:var(--rw-primary);color:#fff;transition:filter .15s,transform .05s}
+.rw-btn:hover{filter:brightness(1.06)}
+.rw-btn:active{transform:translateY(1px)}
+.rw-btn:disabled{opacity:.5;cursor:not-allowed}
+.rw-btn.ghost{background:transparent;color:var(--rw-ink);border-color:var(--rw-line)}
+.rw-btn.ghost:hover{border-color:var(--rw-primary);color:var(--rw-primary);filter:none}
+
+/* dropzone */
+.rw-drop{border:2px dashed var(--rw-line);border-radius:var(--rw-radius);padding:1.6rem;
+  text-align:center;color:var(--rw-muted);cursor:pointer;transition:.15s;background:var(--rw-paper)}
+.rw-drop.drag,.rw-drop:hover{border-color:var(--rw-primary);color:var(--rw-primary);
+  background:color-mix(in srgb,var(--rw-primary) 5%,var(--rw-paper))}
+
+/* output / result */
+.rw-out{font-family:var(--rw-mono);font-size:.92rem;white-space:pre-wrap;word-break:break-word}
+.rw-stat{display:flex;flex-direction:column;gap:.15rem;padding:.7rem .9rem;border:1px solid var(--rw-line);
+  border-radius:var(--rw-radius-sm);background:var(--rw-paper)}
+.rw-stat b{font-size:1.5rem;letter-spacing:-.02em}
+.rw-stat span{font-size:.78rem;color:var(--rw-muted);text-transform:uppercase;letter-spacing:.04em}
+.rw-stats{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.rw-note{font-size:.85rem;color:var(--rw-muted)}
+.rw-ok{color:var(--rw-ok)}.rw-err{color:var(--rw-err)}.rw-warn{color:var(--rw-warn)}
+
+/* optional ad slot (privacy-first; only shown when RW_CONFIG.ads is enabled) */
+.rw-ad{width:100%;max-width:880px;margin:1.6rem auto;min-height:90px;display:flex;align-items:center;
+  justify-content:center;border:1px dashed var(--rw-line);border-radius:var(--rw-radius);
+  color:var(--rw-muted);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.rw-ad>span{opacity:.55}
+
+/* footer */
+.rw-foot{border-top:1px solid var(--rw-line);background:var(--rw-paper);
+  font-size:.82rem;color:var(--rw-muted);padding:1.1rem 0}
+.rw-foot .rw-wrap{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.rw-foot .rw-spacer{flex:1}
+.rw-priv{display:inline-flex;align-items:center;gap:.35rem;font-weight:600;color:var(--rw-ink)}
+.rw-priv::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rw-ok)}
