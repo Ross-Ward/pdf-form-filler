@@ -3,6 +3,7 @@
    Red-robin brand. Every standalone tool ships its own copy of this file.
    ========================================================================== */
 :root{
+  color-scheme:light dark;
   --rw-primary:#C8341E;     /* red-robin   */
   --rw-primary-700:#7A1F12; /* deep brick  */
   --rw-accent:#E8B04B;      /* warm gold   */
@@ -20,13 +21,14 @@
 }
 @media (prefers-color-scheme:dark){
   :root{--rw-ink:#F2EFEA;--rw-paper:#16140F;--rw-bg:#100E0B;--rw-card:#1C1916;
-    --rw-line:#2E2A24;--rw-muted:#A39C92;--rw-shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.5);}
+    --rw-line:#2E2A24;--rw-muted:#A39C92;--rw-shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.5);
+    --rw-ok:#5CC98C;--rw-warn:#E9A257;--rw-err:#FF8A80;--rw-link:#FF8F75;--rw-badge-ink:#F3CD86;}
 }
 *{box-sizing:border-box}
 html{font-size:16px;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--rw-sans);color:var(--rw-ink);background:var(--rw-bg);
   line-height:1.55;display:flex;flex-direction:column;min-height:100vh}
-a{color:var(--rw-primary);text-decoration:none}
+a{color:var(--rw-link,var(--rw-primary));text-decoration:none}
 a:hover{text-decoration:underline}
 h1,h2,h3{line-height:1.2;margin:0 0 .4em}
 .rw-wrap{width:100%;max-width:880px;margin:0 auto;padding:0 1.1rem}
@@ -40,8 +42,9 @@ h1,h2,h3{line-height:1.2;margin:0 0 .4em}
   background:linear-gradient(135deg,var(--rw-primary),var(--rw-primary-700));
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
 .rw-head .rw-spacer{flex:1}
-.rw-badge{font-size:.72rem;font-weight:700;color:var(--rw-primary-700);
+.rw-badge{font-size:.72rem;font-weight:700;color:var(--rw-badge-ink,var(--rw-primary-700));
   background:color-mix(in srgb,var(--rw-accent) 35%,transparent);
+  white-space:nowrap;
   padding:.18rem .5rem;border-radius:999px}
 
 /* main / hero */
@@ -61,7 +64,7 @@ main{flex:1;padding:1.6rem 0 2.4rem}
 label.rw-label{display:block;font-weight:600;font-size:.9rem;margin:.1rem 0 .35rem}
 .rw-field{margin-bottom:.9rem}
 input,select,textarea,button{font:inherit}
-input[type=text],input[type=number],input[type=password],input[type=url],input[type=email],
+input[type=text],input[type=number],input[type=password],input[type=url],input[type=email],input[type=search],
 select,textarea{width:100%;padding:.6rem .7rem;border:1px solid var(--rw-line);
   border-radius:var(--rw-radius-sm);background:var(--rw-paper);color:var(--rw-ink);outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--rw-primary);

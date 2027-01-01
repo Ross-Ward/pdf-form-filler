@@ -72,6 +72,31 @@
     else r.readAsText(file);
   });
 
+  /* Tie each visible label to its field, so screen readers can name the field and clicking
+     the label focuses it. Looks at the label just before the field, or just before its row. */
+  let labelId = 0;
+  function linkLabels() {
+    $$("input:not([type=file]):not([type=hidden]),select,textarea").forEach(f => {
+      if ((f.labels && f.labels.length) || f.hasAttribute("aria-label") || f.hasAttribute("aria-labelledby")) return;
+      const row = f.parentElement;
+      const l = [f.previousElementSibling, row && row.previousElementSibling].find(x => x && x.tagName === "LABEL" && !x.htmlFor && !x.control);
+      if (!l) return;
+      if (!f.id) f.id = "rw-f" + (++labelId);
+      l.htmlFor = f.id;
+    });
+  }
+  function watchLabels() {
+    linkLabels();
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      queueMicrotask(() => { queued = false; linkLabels(); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState !== "loading") watchLabels();
+  else document.addEventListener("DOMContentLoaded", watchLabels);
+
   g.RW = { $, $$, el, download, copy, dropzone, bytes, readFile };
 
   /* Optional, privacy-first monetization — entirely OFF unless window.RW_CONFIG is set.
